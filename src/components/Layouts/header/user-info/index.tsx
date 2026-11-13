@@ -41,25 +41,61 @@ export function UserInfo() {
       showCancelButton: true,
       confirmButtonText: "Yes, Logout",
       cancelButtonText: "Cancel",
-      confirmButtonColor: "#00858a", // 👉 your primary color (blue)
+      confirmButtonColor: "#00858a",
       cancelButtonColor: "red",
-    }).then((result) => {
+    }).then(async (result) => {
       if (result.isConfirmed) {
-        document.cookie = "visitorId=; path=/; max-age=0; SameSite=Lax";
-        document.cookie = "isVerified=false; path=/; max-age=0; SameSite=Lax";
+        try {
+          // Get logged-in user
+          const storedUser = localStorage.getItem("user");
+          const user = storedUser ? JSON.parse(storedUser) : null;
 
-        localStorage.removeItem("user");
-        localStorage.removeItem("visitorId");
+          // Clear web ID from Parse database
+          if (user?.objectId) {
+            const response = await fetch("/api/auth/logout", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                objectId: user.objectId,
+              }),
+            });
 
-        Swal.fire({
-          title: "Logged out!",
-          text: "You have been successfully logged out.",
-          icon: "success",
-          confirmButtonColor: "#00858a",
-        }).then(() => {
-          // 👉 redirect after alert
-          router.push("/auth/sign-in");
-        });
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+              throw new Error(data.message || "Logout failed");
+            }
+          }
+
+          // Clear cookies
+          document.cookie = "visitorId=; path=/; max-age=0; SameSite=Lax";
+
+          document.cookie = "isVerified=false; path=/; max-age=0; SameSite=Lax";
+
+          // Clear local storage
+          localStorage.removeItem("user");
+          localStorage.removeItem("visitorId");
+
+          Swal.fire({
+            title: "Logged out!",
+            text: "You have been successfully logged out.",
+            icon: "success",
+            confirmButtonColor: "#00858a",
+          }).then(() => {
+            router.push("/auth/sign-in");
+          });
+        } catch (error) {
+          console.error("Logout error:", error);
+
+          Swal.fire({
+            title: "Error!",
+            text: "Unable to logout. Please try again.",
+            icon: "error",
+            confirmButtonColor: "#00858a",
+          });
+        }
       }
     });
   };

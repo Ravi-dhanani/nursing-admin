@@ -170,12 +170,14 @@ export default function SignInPage() {
         toast.success("OTP sent successfully");
         router.push("/auth/verify");
       } else {
+        const currentDeviceId = getDeviceId();
+
         const res = await fetch("/api/auth/sign-in", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ mobile: data.mobile }),
+          body: JSON.stringify({ mobile: data.mobile, webId: currentDeviceId }),
         });
 
         const result = await res.json();
@@ -188,7 +190,7 @@ export default function SignInPage() {
 
         const dbVisitorId = result?.data?.a10_web_id;
 
-        const currentDeviceId = getDeviceId();
+        console.log(currentDeviceId, dbVisitorId);
 
         if (dbVisitorId && dbVisitorId !== currentDeviceId) {
           toast.error("You are already logged in on another device");
