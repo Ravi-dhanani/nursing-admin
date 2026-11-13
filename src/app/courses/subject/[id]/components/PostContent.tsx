@@ -25,6 +25,8 @@ export default function PostContent({ subId }: PostContentTypes) {
     if (subId) load();
   }, [subId]);
 
+  console.log(post, "post");
+
   return (
     <div>
       {post?.content?.rendered ? (

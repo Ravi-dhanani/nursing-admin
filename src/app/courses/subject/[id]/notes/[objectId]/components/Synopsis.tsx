@@ -111,6 +111,7 @@ export default function Synopsis() {
     if (activeItem) load();
   }, [activeItem]);
 
+  console.log(post, "post");
   // Determine if active unit is locked
   const activeIndex = synopsisList.findIndex((item) => {
     const link =

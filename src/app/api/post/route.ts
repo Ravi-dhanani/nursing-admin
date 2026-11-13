@@ -60,15 +60,15 @@ export async function GET(req: NextRequest) {
 
     const wpRes = await fetch(
       `https://mynursingapp.in/wp-json/wp/v2/posts/${id}`,
-      {
-        headers: {
-          "Content-Type": "application/json",
-          // User-Agent prevents WordPress/Cloudflare/Wordfence from blocking Vercel
-          "User-Agent":
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-        },
-        cache: "no-store",
-      },
+      // {
+      //   headers: {
+      //     "Content-Type": "application/json",
+      //     // User-Agent prevents WordPress/Cloudflare/Wordfence from blocking Vercel
+      //     "User-Agent":
+      //       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+      //   },
+      //   cache: "no-store",
+      // },
     );
 
     console.log(wpRes);
