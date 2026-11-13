@@ -71,8 +71,6 @@ export async function GET(req: NextRequest) {
       // },
     );
 
-    console.log(wpRes);
-
     // If WordPress responded with non-200 (404, 403, 500, etc.)
     if (!wpRes.ok) {
       const errorText = await wpRes.text();

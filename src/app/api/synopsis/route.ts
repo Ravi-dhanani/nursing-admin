@@ -38,6 +38,8 @@ export async function GET(req: Request) {
 
     query.equalTo("a1_subject_id", synopsisCategoryId);
 
+    query.ascending("a1_unit_number");
+
     const results = await query.find();
 
     const data = results.map((item) => ({

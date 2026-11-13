@@ -71,13 +71,17 @@ export default function Synopsis() {
         const res = await fetch(`/api/synopsis?synopsisId=${paramsId}`);
         const data = await res.json();
 
-        setSynopsisList(data);
+        const sortedData = [...data].sort((a, b) => {
+          return Number(a.a1_unit_number) - Number(b.a1_unit_number);
+        });
 
-        if (data.length > 0) {
+        setSynopsisList(sortedData);
+
+        if (sortedData.length > 0) {
           setActiveItem(
             language === "English"
-              ? data[0].eng1_synp_link
-              : data[0].guj1_synp_link,
+              ? sortedData[0].eng1_synp_link
+              : sortedData[0].guj1_synp_link,
           );
         }
       } catch (error) {
@@ -111,7 +115,6 @@ export default function Synopsis() {
     if (activeItem) load();
   }, [activeItem]);
 
-  console.log(post, "post");
   // Determine if active unit is locked
   const activeIndex = synopsisList.findIndex((item) => {
     const link =
@@ -172,20 +175,19 @@ export default function Synopsis() {
                 !userHasPaid &&
                 synopsisLimit !== null &&
                 index >= synopsisLimit;
+
               const link =
                 language === "English"
                   ? item.eng1_synp_link
                   : item.guj1_synp_link;
 
-              return (
-                <div key={item.objectId} className="relative">
-                  {/* 🔒 Overlay for locked items */}
-                  {isLocked && (
-                    <div className="absolute inset-0 z-10 flex items-center justify-center bg-white/70 text-xs font-semibold text-gray-700 backdrop-blur-sm">
-                      🔒 Locked
-                    </div>
-                  )}
+              const unitName =
+                language === "English"
+                  ? item.eng1_synp_title
+                  : item.guj1_synp_title;
 
+              return (
+                <div key={item.objectId} className="border-b">
                   <div
                     onClick={() => {
                       if (!isLocked) {
@@ -193,15 +195,25 @@ export default function Synopsis() {
                         setMobileTab("content");
                       }
                     }}
-                    className={`cursor-pointer select-none border-b p-3 text-sm transition ${
+                    className={`flex items-center justify-between gap-3 p-3 text-sm transition ${
                       activeItem === link
                         ? "bg-primary font-medium text-white"
                         : "hover:bg-gray-200"
-                    } ${isLocked ? "pointer-events-none blur-sm" : ""}`}
+                    } ${
+                      isLocked
+                        ? "cursor-not-allowed"
+                        : "cursor-pointer select-none"
+                    }`}
                   >
-                    {language === "English"
-                      ? item.eng1_synp_title
-                      : item.guj1_synp_title}
+                    {/* Unit Name - Left Side */}
+                    <span className="flex-1">{unitName}</span>
+
+                    {/* Lock Badge - Right Side */}
+                    {isLocked && (
+                      <span className="shrink-0 rounded-full bg-gray-200 px-2 py-1 text-xs font-semibold text-gray-700">
+                        🔒 Locked
+                      </span>
+                    )}
                   </div>
                 </div>
               );
