@@ -59,7 +59,7 @@ export async function GET(req: NextRequest) {
     }
 
     const wpRes = await fetch(
-      `https://mynursingapp.in/wp-json/wp/v2/posts/${id}`,
+      `${process.env.WORDPRESS_API_URL}/${id}`,
       // {
       //   headers: {
       //     "Content-Type": "application/json",
