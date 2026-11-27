@@ -40,6 +40,9 @@ export default function ContentDetails({ id }: { id?: string | string[] }) {
     );
   };
 
+  const activeItem = data?.find(
+    (item: MaterialDetail) => item.objectId === active,
+  );
   useEffect(() => {
     if (!id) return;
 
@@ -70,10 +73,6 @@ export default function ContentDetails({ id }: { id?: string | string[] }) {
 
     fetchData();
   }, [id, router]);
-
-  const activeItem = data?.find(
-    (item: MaterialDetail) => item.objectId === active,
-  );
 
   useEffect(() => {
     if (!activeItem) return;
@@ -169,7 +168,7 @@ export default function ContentDetails({ id }: { id?: string | string[] }) {
             {loading ? (
               <div className="h-full w-full animate-pulse rounded-lg bg-gray-200" />
             ) : activeItem?.p1_pdf_file?.url ? (
-              <div style={{ height: "700px", width: "100%" }}>
+              <div className="h-[700px] min-h-0 w-full">
                 <MyPdfViewer
                   key={activeItem.p1_pdf_file.url}
                   pdfUrl={activeItem?.p1_pdf_file.url}

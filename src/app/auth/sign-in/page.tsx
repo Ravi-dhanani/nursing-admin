@@ -190,8 +190,6 @@ export default function SignInPage() {
 
         const dbVisitorId = result?.data?.a10_web_id;
 
-        console.log(currentDeviceId, dbVisitorId);
-
         if (dbVisitorId && dbVisitorId !== currentDeviceId) {
           toast.error("You are already logged in on another device");
           setIsLoading(false);

@@ -1,5 +1,11 @@
 import Parse from "@/app/components/parse";
 
+export interface ParseFile {
+  __type: "File";
+  name: string;
+  url: string;
+}
+
 export type SynopsisItem = {
   eng1_synp_title: string;
   guj1_synp_title: string;
@@ -10,6 +16,7 @@ export type SynopsisItem = {
   createdAt: string; // or Date
   updatedAt: string;
   objectId: string;
+  p1_pdf_file: ParseFile;
 };
 
 export async function GET(req: Request) {
@@ -51,6 +58,7 @@ export async function GET(req: Request) {
       eng1_synp_link: item.get("eng1_synp_link") as string,
       guj1_synp_link: item.get("guj1_synp_link") as string,
       a1_unit_number: item.get("a1_unit_number") as number,
+      p1_pdf_file: item.get("p1_pdf_file") as File,
 
       a1_subject_id: item.get("a1_subject_id") as string,
 
