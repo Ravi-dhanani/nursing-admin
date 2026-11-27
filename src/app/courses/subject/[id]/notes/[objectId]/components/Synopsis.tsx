@@ -285,7 +285,7 @@ export default function Synopsis() {
              }
 
              #content {
-               width: 80%;
+               width: 60%;
                transform-origin: top left;
                transition: transform 0.2s ease;
                overflow-wrap: anywhere;
