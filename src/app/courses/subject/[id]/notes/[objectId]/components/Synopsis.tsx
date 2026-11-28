@@ -393,18 +393,21 @@ export default function Synopsis() {
               });
             });
 
-            document.addEventListener("copy", e => e.preventDefault());
-            document.addEventListener("cut", e => e.preventDefault());
-            document.addEventListener("contextmenu", e => e.preventDefault());
+          
+document.addEventListener("keydown", function(e) {
+  const key = e.key.toLowerCase();
 
-            document.addEventListener("keydown", function(e) {
-              if (
-                (e.ctrlKey && ["c", "u", "s"].includes(e.key.toLowerCase())) ||
-                e.key === "F12"
-              ) {
-                e.preventDefault();
-              }
-            });
+  if (
+    (e.ctrlKey && ["c", "u", "s", "p"].includes(key)) ||
+    (e.metaKey && ["c", "u", "s", "p"].includes(key)) ||
+    e.key === "F12"
+  ) {
+    e.preventDefault();
+    e.stopPropagation();
+    return false;
+  }
+});
+
           </script>
 
         </body>
