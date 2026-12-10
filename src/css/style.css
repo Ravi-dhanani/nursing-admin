@@ -28,6 +28,26 @@
     display: none;
   }
 
+  @media print {
+    body * {
+      visibility: hidden !important;
+    }
+
+    body::before {
+      content: "Printing is disabled for MY NURSING APP.";
+      visibility: visible !important;
+      display: block;
+      font-size: 24px;
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    @page {
+      size: A4;
+      margin: 0;
+    }
+  }
+
   .no-scrollbar {
     -ms-overflow-style: none; /* IE and Edge */
     scrollbar-width: none; /* Firefox */
