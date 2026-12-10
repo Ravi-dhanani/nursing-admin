@@ -262,6 +262,25 @@ export default function Synopsis() {
           />
 
           <style>
+          @media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  body::before {
+    content: "Printing is disabled for MY NURSING APP.";
+    visibility: visible !important;
+    display: block;
+    font-size: 24px;
+    text-align: center;
+    padding: 100px 20px;
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+}
             * {
               box-sizing: border-box;
             }
